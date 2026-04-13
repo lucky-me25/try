@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Individual Development Plan Builder · Puri Firdausi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF8F4;--card:#fff;
+  --pink:#F5C6D0;--pink-l:#FBE8EC;--pink-d:#C06080;
+  --purple:#D4C2E8;--purple-l:#EDE6F8;--purple-d:#7A60C0;
+  --bluegreen:#A8D5C2;--bluegreen-l:#D9EFE8;
+  --yellow:#F5E4A8;--yellow-l:#FBF4D9;
+  --brown:#C4956A;--brown-l:#DEB896;
+  --text:#5C3D2E;--text-m:#8B6048;--text-l:#B08B72;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
+
+.top-bar{background:linear-gradient(135deg,var(--pink),var(--purple));padding:20px 40px;display:flex;justify-content:space-between;align-items:center;}
+.top-bar h1{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--text);}
+.back-link{font-size:0.82rem;font-weight:600;color:var(--text-m);text-decoration:none;background:rgba(255,255,255,0.6);padding:6px 14px;border-radius:20px;}
+
+.container{max-width:900px;margin:0 auto;padding:36px 28px;}
+
+.client-header{
+  background:linear-gradient(135deg,var(--pink-l),var(--purple-l));
+  border-radius:20px;padding:24px 28px;margin-bottom:28px;
+  display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;
+}
+.ch-name{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.ch-sub{font-size:0.9rem;color:var(--text-m);}
+.progress-ring{text-align:center;}
+.pr-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--pink-d);}
+.pr-label{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-l);}
+
+.section-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--pink);}
+
+.goals-list{display:flex;flex-direction:column;gap:14px;margin-bottom:32px;}
+.goal-item{
+  background:var(--card);border-radius:16px;padding:18px 20px;
+  border:1.5px solid rgba(196,149,106,0.12);
+}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+.goal-title{font-weight:700;color:var(--text);}
+.goal-badge{font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:0.5px;}
+.goal-desc{font-size:0.85rem;color:var(--text-m);line-height:1.65;margin-bottom:12px;}
+.progress-row{display:flex;align-items:center;gap:12px;}
+.prog-track{flex:1;height:8px;background:rgba(196,149,106,0.12);border-radius:8px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:8px;transition:width 1.2s ease;}
+.prog-pct{font-size:0.8rem;font-weight:700;color:var(--brown);min-width:36px;text-align:right;}
+.milestones{margin-top:12px;display:flex;flex-direction:column;gap:6px;}
+.milestone{display:flex;align-items:center;gap:10px;font-size:0.82rem;color:var(--text-m);}
+.ms-check{
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:0.65rem;
+}
+.ms-done{background:var(--bluegreen);color:#fff;}
+.ms-todo{background:rgba(196,149,106,0.15);color:var(--text-l);}
+
+.reflection-box{
+  background:linear-gradient(135deg,var(--purple-l),var(--pink-l));
+  border-radius:16px;padding:20px 24px;margin-bottom:28px;
+}
+.reflection-q{font-size:0.82rem;font-weight:700;color:var(--purple-d);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+.reflection-a{font-size:0.9rem;color:var(--text-m);line-height:1.7;font-style:italic;}
+
+.next-session{background:var(--card);border-radius:16px;padding:18px 22px;border:1.5px solid var(--pink);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.ns-info{font-size:0.9rem;color:var(--text-m);}
+.ns-info strong{color:var(--text);}
+.ns-tag{background:var(--pink-l);border:1px solid var(--pink);color:var(--pink-d);font-size:0.8rem;font-weight:700;padding:6px 14px;border-radius:20px;}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>🌱 Individual Development Plan Builder</h1>
+  <a href="Portfolio_PuriFirda.html" class="back-link">← Back to Portfolio</a>
+</div>
+
+<div class="container">
+
+  <div class="client-header">
+    <div>
+      <div class="ch-name">Sarah Amelia Putri</div>
+      <div class="ch-sub">🗓 IDP Period: January – June 2025 &nbsp;·&nbsp; Session 4 of 6 &nbsp;·&nbsp; People Development Client</div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="background:var(--pink-l);border:1px solid var(--pink);color:var(--pink-d);font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:14px;">Career Clarity</span>
+        <span style="background:var(--purple-l);border:1px solid var(--purple);color:var(--purple-d);font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:14px;">Self-Leadership</span>
+        <span style="background:var(--bluegreen-l);border:1px solid var(--bluegreen);color:#3D8A72;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:14px;">Communication</span>
+      </div>
+    </div>
+    <div class="progress-ring">
+      <div class="pr-num">72%</div>
+      <div class="pr-label">Overall Progress</div>
+    </div>
+  </div>
+
+  <div class="section-title">🎯 Development Goals</div>
+
+  <div class="goals-list">
+
+    <div class="goal-item">
+      <div class="goal-header">
+        <div class="goal-title">1. Define Long-Term Career Direction</div>
+        <span class="goal-badge" style="background:var(--bluegreen-l);color:#3D8A72;">✅ On Track</span>
+      </div>
+      <div class="goal-desc">Identify 2–3 career pathways aligned with strengths, values, and market opportunities. Complete career values exercise and informational interviews with professionals in target fields.</div>
+      <div class="progress-row">
+        <div class="prog-track"><div class="prog-fill" style="width:85%;background:linear-gradient(90deg,var(--bluegreen),#5FA890);"></div></div>
+        <span class="prog-pct">85%</span>
+      </div>
+      <div class="milestones">
+        <div class="milestone"><span class="ms-check ms-done">✓</span> Completed Career Values Inventory</div>
+        <div class="milestone"><span class="ms-check ms-done">✓</span> Mapped 3 career options with pros/cons</div>
+        <div class="milestone"><span class="ms-check ms-done">✓</span> Conducted 1 informational interview</div>
+        <div class="milestone"><span class="ms-check ms-todo">○</span> Write personal career statement</div>
+      </div>
+    </div>
+
+    <div class="goal-item">
+      <div class="goal-header">
+        <div class="goal-title">2. Build Assertive Communication Skills</div>
+        <span class="goal-badge" style="background:var(--yellow-l);color:#8A7020;">⏳ In Progress</span>
+      </div>
+      <div class="goal-desc">Practice expressing boundaries and opinions in professional and personal settings. Reduce people-pleasing patterns and increase comfort with healthy conflict.</div>
+      <div class="progress-row">
+        <div class="prog-track"><div class="prog-fill" style="width:60%;background:linear-gradient(90deg,var(--yellow),#E8C040);"></div></div>
+        <span class="prog-pct">60%</span>
+      </div>
+      <div class="milestones">
+        <div class="milestone"><span class="ms-check ms-done">✓</span> Identified top 3 communication blocks</div>
+        <div class="milestone"><span class="ms-check ms-done">✓</span> Role-played assertive responses in session</div>
+        <div class="milestone"><span class="ms-check ms-todo">○</span> Apply boundary-setting in real situation × 3</div>
+        <div class="milestone"><span class="ms-check ms-todo">○</span> Debrief outcomes in next session</div>
+      </div>
+    </div>
+
+    <div class="goal-item">
+      <div class="goal-header">
+        <div class="goal-title">3. Establish a Daily Self-Leadership Routine</div>
+        <span class="goal-badge" style="background:var(--pink-l);color:#A0506A;">🔄 Needs Attention</span>
+      </div>
+      <div class="goal-desc">Create a sustainable morning intention practice, gratitude journaling habit, and end-of-day reflection ritual — based on Puri's Creative Art & Gratitude method.</div>
+      <div class="progress-row">
+        <div class="prog-track"><div class="prog-fill" style="width:45%;background:linear-gradient(90deg,var(--pink),#E080A0);"></div></div>
+        <span class="prog-pct">45%</span>
+      </div>
+      <div class="milestones">
+        <div class="milestone"><span class="ms-check ms-done">✓</span> Completed 7-day journaling starter challenge</div>
+        <div class="milestone"><span class="ms-check ms-todo">○</span> Maintain routine for 21 consecutive days</div>
+        <div class="milestone"><span class="ms-check ms-todo">○</span> Share 3 key insights in debrief</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">💬 Session Reflection</div>
+  <div class="reflection-box">
+    <div class="reflection-q">What is your biggest win this month?</div>
+    <div class="reflection-a">"I finally said no to a project I didn't want — and the world didn't end. It actually felt like I respected myself for the first time in a long time."</div>
+    <div style="margin-top:16px;">
+      <div class="reflection-q">What is still feeling hard?</div>
+      <div class="reflection-a">"The journaling habit breaks whenever things get busy. I think I need a shorter, simpler version — maybe just 3 lines."</div>
+    </div>
+  </div>
+
+  <div class="section-title">📅 Next Session</div>
+  <div class="next-session">
+    <div class="ns-info">
+      <div><strong>Session 5 Focus:</strong> Debrief boundary-setting experiences + career statement draft review</div>
+      <div style="margin-top:4px;font-size:0.82rem;color:var(--text-l);">📅 Scheduled: May 2, 2025 &nbsp;·&nbsp; ⏱ 60 minutes &nbsp;·&nbsp; 📍 Online (Zoom)</div>
+    </div>
+    <span class="ns-tag">🌱 Homework: Journal 3 lines/day × 7 days</span>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.prog-fill').forEach(el=>{
+  const w=el.style.width;el.style.width='0';
+  setTimeout(()=>{el.style.width=w;},400);
+});
+</script>
+</body>
+</html>

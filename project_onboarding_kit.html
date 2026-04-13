@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-60-90 Day Onboarding Kit · Puri Firdausi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF8F4;--card:#fff;
+  --yellow:#F5E4A8;--yellow-l:#FBF4D9;--yellow-d:#C8A030;
+  --bluegreen:#A8D5C2;--bluegreen-l:#D9EFE8;--bluegreen-d:#5FA890;
+  --pink:#F5C6D0;--pink-l:#FBE8EC;
+  --blue:#B8D4E8;--blue-l:#E3EFF8;
+  --purple:#D4C2E8;--purple-l:#EDE6F8;
+  --brown:#C4956A;--brown-l:#DEB896;
+  --text:#5C3D2E;--text-m:#8B6048;--text-l:#B08B72;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
+
+.top-bar{background:linear-gradient(135deg,var(--yellow),var(--pink));padding:20px 40px;display:flex;justify-content:space-between;align-items:center;}
+.top-bar h1{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--text);}
+.back-link{font-size:0.82rem;font-weight:600;color:var(--text-m);text-decoration:none;background:rgba(255,255,255,0.6);padding:6px 14px;border-radius:20px;}
+
+.container{max-width:960px;margin:0 auto;padding:36px 28px;}
+
+.welcome-banner{
+  background:linear-gradient(135deg,var(--bluegreen-l),var(--yellow-l),var(--pink-l));
+  border-radius:20px;padding:28px 32px;margin-bottom:32px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+}
+.wb-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text);margin-bottom:6px;}
+.wb-sub{font-size:0.9rem;color:var(--text-m);}
+.wb-badge{
+  background:rgba(255,255,255,0.8);border-radius:14px;padding:14px 20px;text-align:center;
+}
+.wb-badge-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--brown);}
+.wb-badge-label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-l);}
+
+/* tabs */
+.tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+.tab{
+  padding:10px 20px;border-radius:30px;font-size:0.85rem;font-weight:600;
+  border:none;cursor:pointer;transition:all 0.2s;
+  background:rgba(196,149,106,0.08);color:var(--text-m);
+}
+.tab.active{color:var(--text);}
+.tab-30.active{background:var(--bluegreen);border:none;}
+.tab-60.active{background:var(--yellow);}
+.tab-90.active{background:var(--pink);}
+
+.phase{display:none;}
+.phase.active{display:block;}
+
+.phase-header{
+  border-radius:16px;padding:20px 24px;margin-bottom:20px;
+}
+.ph-week{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+.ph-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.ph-sub{font-size:0.88rem;color:var(--text-m);}
+
+.checklist-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.checklist-card{background:var(--card);border-radius:14px;padding:18px;border:1.5px solid rgba(196,149,106,0.12);}
+.cc-title{font-weight:700;font-size:0.88rem;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.check-item{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:0.83rem;color:var(--text-m);
+  margin-bottom:7px;cursor:pointer;
+  transition:color 0.15s;
+}
+.check-item:hover{color:var(--text);}
+.cb{
+  width:16px;height:16px;border-radius:4px;flex-shrink:0;margin-top:1px;
+  border:1.5px solid var(--brown-l);
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s;
+}
+.cb.checked{background:var(--bluegreen-d);border-color:var(--bluegreen-d);color:#fff;}
+
+.success-criteria{
+  background:linear-gradient(135deg,var(--purple-l),var(--blue-l));
+  border-radius:14px;padding:18px 22px;
+}
+.sc-title{font-weight:700;font-size:0.88rem;color:var(--text);margin-bottom:10px;}
+.sc-item{display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--text-m);margin-bottom:8px;}
+.sc-icon{font-size:0.9rem;}
+
+.manager-tip{
+  background:var(--yellow-l);border:1.5px solid var(--yellow);
+  border-radius:12px;padding:14px 18px;margin-top:14px;
+  font-size:0.83rem;color:var(--text-m);
+}
+.manager-tip strong{color:var(--text);}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>🎉 30-60-90 Day Onboarding Kit</h1>
+  <a href="Portfolio_PuriFirda.html" class="back-link">← Back to Portfolio</a>
+</div>
+
+<div class="container">
+
+  <div class="welcome-banner">
+    <div>
+      <div class="wb-title">Welcome to the Team, Ayu! 👋</div>
+      <div class="wb-sub">Role: HR Admin · Dept: Human Resources · Manager: Ibu Rina Pratiwi · Start Date: April 1, 2025</div>
+      <div style="margin-top:10px;font-size:0.82rem;color:var(--text-l);">This plan outlines your first 90 days — designed to help you integrate, contribute, and grow with confidence.</div>
+    </div>
+    <div style="display:flex;gap:12px;">
+      <div class="wb-badge"><div class="wb-badge-num">90</div><div class="wb-badge-label">Day Plan</div></div>
+      <div class="wb-badge"><div class="wb-badge-num">3</div><div class="wb-badge-label">Phases</div></div>
+      <div class="wb-badge"><div class="wb-badge-num">24</div><div class="wb-badge-label">Milestones</div></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab tab-30 active" onclick="showPhase('p30',this)">📚 Day 1–30: Learn</button>
+    <button class="tab tab-60" onclick="showPhase('p60',this)">⚡ Day 31–60: Contribute</button>
+    <button class="tab tab-90" onclick="showPhase('p90',this)">🚀 Day 61–90: Lead</button>
+  </div>
+
+  <!-- PHASE 30 -->
+  <div class="phase active" id="p30">
+    <div class="phase-header" style="background:var(--bluegreen-l);">
+      <div class="ph-week" style="color:var(--bluegreen-d);">Phase 1 · Days 1–30</div>
+      <div class="ph-title">Learn the Landscape</div>
+      <div class="ph-sub">Understand the company, culture, systems, and your role. Ask lots of questions — curiosity is a superpower in your first 30 days.</div>
+    </div>
+    <div class="checklist-grid">
+      <div class="checklist-card">
+        <div class="cc-title"><span>🏢</span> Company & Culture</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb checked">✓</span> Complete HR onboarding paperwork</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb checked">✓</span> Meet with direct manager (Day 1)</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb checked">✓</span> Tour facilities and meet team members</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Read company handbook & HR policies</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Attend team meeting and introduce yourself</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Schedule 1:1s with key stakeholders</div>
+      </div>
+      <div class="checklist-card">
+        <div class="cc-title"><span>🖥️</span> Systems & Tools</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb checked">✓</span> Set up email, Slack, and system access</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb checked">✓</span> Get access to HRIS (Talenta)</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Review existing HR database structure</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Shadow a full recruitment cycle</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Understand current onboarding workflow</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Complete HRIS navigation training</div>
+      </div>
+    </div>
+    <div class="success-criteria">
+      <div class="sc-title">✅ 30-Day Success Looks Like:</div>
+      <div class="sc-item"><span class="sc-icon">🧭</span> Can navigate all key HR systems independently</div>
+      <div class="sc-item"><span class="sc-icon">🤝</span> Has built relationships with all direct team members</div>
+      <div class="sc-item"><span class="sc-icon">📋</span> Understands end-to-end recruitment process flow</div>
+      <div class="sc-item"><span class="sc-icon">🗣️</span> Has completed first touchpoint 1:1 with manager</div>
+    </div>
+    <div class="manager-tip"><strong>💡 Manager Touchpoint:</strong> Schedule a 30-day check-in to discuss early impressions, answer questions, and adjust workload if needed. Ask: "What's surprised you most? What do you need more of?"</div>
+  </div>
+
+  <!-- PHASE 60 -->
+  <div class="phase" id="p60">
+    <div class="phase-header" style="background:var(--yellow-l);">
+      <div class="ph-week" style="color:var(--yellow-d);">Phase 2 · Days 31–60</div>
+      <div class="ph-title">Contribute Actively</div>
+      <div class="ph-sub">Start owning tasks, improving processes, and building your reputation as a reliable, proactive team member.</div>
+    </div>
+    <div class="checklist-grid">
+      <div class="checklist-card">
+        <div class="cc-title"><span>🎯</span> Recruitment</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Independently manage 2+ job postings</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Screen 10+ candidate applications</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Coordinate interview schedules with managers</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Update candidate tracker daily</div>
+      </div>
+      <div class="checklist-card">
+        <div class="cc-title"><span>📊</span> HR Operations</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Identify one documentation gap to improve</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Propose improvement and get manager buy-in</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Complete 1 onboarding cycle independently</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Produce first weekly HR summary report</div>
+      </div>
+    </div>
+    <div class="success-criteria">
+      <div class="sc-title">✅ 60-Day Success Looks Like:</div>
+      <div class="sc-item"><span class="sc-icon">📌</span> Owns and completes assigned recruitment tasks independently</div>
+      <div class="sc-item"><span class="sc-icon">💡</span> Has identified and proposed at least 1 process improvement</div>
+      <div class="sc-item"><span class="sc-icon">🤝</span> Is a trusted go-to person for hiring managers</div>
+    </div>
+    <div class="manager-tip"><strong>💡 Manager Touchpoint:</strong> 60-day formal check-in. Review performance against early goals. Discuss what stretch opportunities they're ready for. Provide specific, written feedback.</div>
+  </div>
+
+  <!-- PHASE 90 -->
+  <div class="phase" id="p90">
+    <div class="phase-header" style="background:var(--pink-l);">
+      <div class="ph-week" style="color:#A0506A;">Phase 3 · Days 61–90</div>
+      <div class="ph-title">Lead & Innovate</div>
+      <div class="ph-sub">Take ownership of a project, mentor newer hires, and start shaping how HR works — not just executing it.</div>
+    </div>
+    <div class="checklist-grid">
+      <div class="checklist-card">
+        <div class="cc-title"><span>🚀</span> Ownership</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Lead end-to-end hiring for 1 role</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Present a recruitment metric summary to manager</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Propose a revised onboarding checklist</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Train or buddy 1 newer team member</div>
+      </div>
+      <div class="checklist-card">
+        <div class="cc-title"><span>🌱</span> Growth Goals</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Define personal 6-month development goals</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Complete 1 HR-related external training/cert</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Write a self-reflection: "My first 90 days"</div>
+        <div class="check-item" onclick="toggle(this)"><span class="cb">○</span> Schedule 90-day formal performance review</div>
+      </div>
+    </div>
+    <div class="success-criteria">
+      <div class="sc-title">✅ 90-Day Success Looks Like:</div>
+      <div class="sc-item"><span class="sc-icon">🏆</span> Fully contributing team member with clear ownership areas</div>
+      <div class="sc-item"><span class="sc-icon">📈</span> Has measurably improved at least 1 HR process</div>
+      <div class="sc-item"><span class="sc-icon">🌟</span> Manager and team consider them a trusted, capable colleague</div>
+    </div>
+    <div class="manager-tip"><strong>💡 Manager Touchpoint:</strong> Full 90-day review. Agree on Q3 goals together. Celebrate wins explicitly. Discuss longer-term growth path and how company can support it.</div>
+  </div>
+
+</div>
+
+<script>
+function showPhase(id,btn){
+  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggle(el){
+  const cb=el.querySelector('.cb');
+  const done=cb.classList.contains('checked');
+  if(done){cb.classList.remove('checked');cb.textContent='○';el.style.textDecoration='';}
+  else{cb.classList.add('checked');cb.textContent='✓';el.style.textDecoration='line-through';}
+}
+</script>
+</body>
+</html>

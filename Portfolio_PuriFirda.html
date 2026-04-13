@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puri Firdausi · HR & People Development Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FDF8F4;
+  --bluegreen: #A8D5C2;
+  --bluegreen-d: #7BBFAA;
+  --bluegreen-l: #D9EFE8;
+  --pink: #F5C6D0;
+  --pink-d: #E8A0B0;
+  --pink-l: #FBE8EC;
+  --yellow: #F5E4A8;
+  --yellow-d: #E8D080;
+  --yellow-l: #FBF4D9;
+  --blue: #B8D4E8;
+  --blue-d: #8ABADC;
+  --blue-l: #E3EFF8;
+  --purple: #D4C2E8;
+  --purple-d: #B8A0D9;
+  --purple-l: #EDE6F8;
+  --brown: #C4956A;
+  --brown-l: #DEB896;
+  --brown-ll: #F0DFD0;
+  --text: #5C3D2E;
+  --text-m: #8B6048;
+  --text-l: #B08B72;
+  --white: #FDFAF7;
+  --card: rgba(255,255,255,0.7);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  backdrop-filter:blur(16px);
+  background:rgba(253,248,244,0.85);
+  border-bottom:1px solid rgba(196,149,106,0.15);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 48px;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;
+  font-weight:700;
+  color:var(--text);
+  letter-spacing:0.5px;
+}
+.nav-logo span{color:var(--brown);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{
+  text-decoration:none;
+  font-size:0.85rem;
+  font-weight:500;
+  color:var(--text-m);
+  letter-spacing:0.5px;
+  transition:color 0.2s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;height:2px;
+  background:var(--brown);border-radius:2px;
+  transform:scaleX(0);transition:transform 0.2s;
+}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{transform:scaleX(1);}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 48px 80px;
+  position:relative;overflow:hidden;
+}
+
+/* pastel blobs */
+.blob{
+  position:absolute;border-radius:50%;filter:blur(80px);
+  pointer-events:none;
+}
+.blob-1{width:500px;height:500px;background:var(--bluegreen-l);top:-100px;right:-100px;opacity:0.7;}
+.blob-2{width:400px;height:400px;background:var(--pink-l);bottom:-50px;left:-80px;opacity:0.6;}
+.blob-3{width:300px;height:300px;background:var(--yellow-l);top:50%;left:40%;opacity:0.5;}
+.blob-4{width:250px;height:250px;background:var(--purple-l);bottom:100px;right:20%;opacity:0.5;}
+
+.hero-inner{
+  position:relative;z-index:1;
+  max-width:1100px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--bluegreen-l);
+  border:1px solid var(--bluegreen);
+  color:var(--text-m);
+  font-size:0.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  padding:6px 14px;border-radius:30px;
+  margin-bottom:20px;
+}
+.badge-dot{width:6px;height:6px;background:var(--bluegreen-d);border-radius:50%;}
+
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,5vw,3.8rem);
+  font-weight:900;
+  line-height:1.1;
+  color:var(--text);
+  margin-bottom:8px;
+}
+.hero-name .accent{color:var(--brown);}
+
+.hero-role{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;
+  font-size:1.4rem;
+  color:var(--text-m);
+  margin-bottom:20px;
+}
+
+.hero-desc{
+  font-size:1rem;
+  color:var(--text-m);
+  line-height:1.75;
+  max-width:540px;
+  margin-bottom:32px;
+}
+
+.hero-stats{
+  display:flex;gap:32px;margin-bottom:36px;
+}
+.stat{text-align:center;}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;
+  color:var(--brown);
+  line-height:1;
+}
+.stat-label{
+  font-size:0.75rem;font-weight:500;
+  color:var(--text-l);letter-spacing:0.5px;
+  text-transform:uppercase;margin-top:2px;
+}
+
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 24px;border-radius:50px;
+  font-size:0.88rem;font-weight:600;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:all 0.25s;
+}
+.btn-primary{background:var(--brown);color:#fff;}
+.btn-primary:hover{background:var(--text);transform:translateY(-2px);box-shadow:0 8px 24px rgba(92,61,46,0.25);}
+.btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--brown-l);}
+.btn-outline:hover{background:var(--brown-ll);transform:translateY(-2px);}
+
+/* hero card */
+.hero-card{
+  background:var(--card);
+  backdrop-filter:blur(20px);
+  border:1.5px solid rgba(196,149,106,0.2);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:0 20px 60px rgba(92,61,46,0.08);
+}
+.hc-photo{
+  width:100%;aspect-ratio:1;border-radius:18px;
+  background:linear-gradient(135deg,var(--bluegreen-l),var(--blue-l),var(--purple-l));
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+  overflow:hidden;
+  position:relative;
+}
+.hc-photo-inner{
+  font-family:'Playfair Display',serif;
+  font-size:5rem;font-weight:900;
+  color:rgba(92,61,46,0.2);
+  letter-spacing:-4px;
+}
+.hc-initials-decor{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--bluegreen) 0%,var(--blue) 40%,var(--purple) 80%);
+  opacity:0.25;border-radius:18px;
+}
+
+.hc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.chip{
+  font-size:0.75rem;font-weight:600;
+  padding:4px 12px;border-radius:20px;
+  letter-spacing:0.3px;
+}
+.chip-green{background:var(--bluegreen-l);color:#3D8A72;}
+.chip-pink{background:var(--pink-l);color:#A0506A;}
+.chip-yellow{background:var(--yellow-l);color:#8A7020;}
+.chip-blue{background:var(--blue-l);color:#3A72A0;}
+.chip-purple{background:var(--purple-l);color:#6A50A0;}
+
+.hc-info{font-size:0.85rem;color:var(--text-m);line-height:1.8;}
+.hc-info strong{color:var(--text);}
+
+/* ─── SECTION BASE ─── */
+section{
+  padding:80px 48px;
+  max-width:1200px;margin:0 auto;
+  position:relative;z-index:1;
+}
+.section-eyebrow{
+  font-size:0.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--brown);margin-bottom:8px;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.6rem);
+  font-weight:700;color:var(--text);
+  margin-bottom:12px;
+}
+.section-sub{font-size:1rem;color:var(--text-m);max-width:560px;line-height:1.7;margin-bottom:48px;}
+
+/* ─── EXPERIENCE ─── */
+.exp-timeline{position:relative;padding-left:30px;}
+.exp-timeline::before{
+  content:'';
+  position:absolute;left:0;top:8px;bottom:8px;
+  width:2px;background:linear-gradient(180deg,var(--bluegreen),var(--pink),var(--purple));
+  border-radius:2px;
+}
+
+.exp-item{
+  position:relative;margin-bottom:36px;
+  animation:fadeUp 0.6s ease both;
+}
+.exp-item:nth-child(1){animation-delay:0.1s}
+.exp-item:nth-child(2){animation-delay:0.2s}
+.exp-item:nth-child(3){animation-delay:0.3s}
+.exp-item:nth-child(4){animation-delay:0.4s}
+.exp-item:nth-child(5){animation-delay:0.5s}
+
+.exp-dot{
+  position:absolute;left:-35px;top:12px;
+  width:12px;height:12px;border-radius:50%;
+  border:2.5px solid var(--white);
+  box-shadow:0 0 0 2px var(--brown-l);
+}
+.exp-card{
+  background:var(--card);backdrop-filter:blur(12px);
+  border:1.5px solid rgba(196,149,106,0.15);
+  border-radius:16px;padding:20px 24px;
+  transition:transform 0.2s,box-shadow 0.2s;
+  cursor:default;
+}
+.exp-card:hover{transform:translateX(4px);box-shadow:0 8px 30px rgba(92,61,46,0.1);}
+
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+.exp-role{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--text);}
+.exp-date{
+  font-size:0.78rem;font-weight:600;
+  background:var(--yellow-l);
+  border:1px solid var(--yellow-d);
+  color:var(--text-m);
+  padding:3px 10px;border-radius:20px;white-space:nowrap;
+}
+.exp-company{font-size:0.88rem;font-weight:600;color:var(--brown);margin-bottom:10px;}
+.exp-bullets{list-style:none;padding:0;}
+.exp-bullets li{
+  font-size:0.88rem;color:var(--text-m);
+  line-height:1.6;margin-bottom:5px;
+  padding-left:16px;position:relative;
+}
+.exp-bullets li::before{
+  content:'▹';
+  position:absolute;left:0;color:var(--brown-l);font-size:0.7rem;top:3px;
+}
+.exp-bullets strong{color:var(--text);}
+
+.exp-color-1 .exp-dot{background:var(--bluegreen);}
+.exp-color-2 .exp-dot{background:var(--pink);}
+.exp-color-3 .exp-dot{background:var(--blue);}
+.exp-color-4 .exp-dot{background:var(--yellow-d);}
+.exp-color-5 .exp-dot{background:var(--purple);}
+
+/* ─── SKILLS ─── */
+.skills-bg{
+  background:linear-gradient(135deg,var(--bluegreen-l) 0%,var(--blue-l) 50%,var(--purple-l) 100%);
+  border-radius:32px;
+  padding:60px 48px;
+  margin:0 -12px;
+}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.skill-card{
+  background:rgba(255,255,255,0.65);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.8);
+  border-radius:16px;padding:20px 22px;
+}
+.sk-icon{
+  width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;margin-bottom:12px;
+}
+.sk-title{font-weight:700;font-size:0.9rem;color:var(--text);margin-bottom:8px;}
+.sk-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.sk-tag{
+  font-size:0.73rem;font-weight:500;
+  background:rgba(92,61,46,0.07);
+  color:var(--text-m);
+  padding:3px 9px;border-radius:14px;
+}
+
+/* ─── PROJECTS ─── */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+.proj-card{
+  background:var(--card);backdrop-filter:blur(12px);
+  border:1.5px solid rgba(196,149,106,0.15);
+  border-radius:20px;overflow:hidden;
+  transition:transform 0.25s,box-shadow 0.25s;
+  cursor:pointer;
+  text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;
+}
+.proj-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(92,61,46,0.14);}
+
+.proj-thumb{
+  height:180px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  font-size:3rem;
+}
+.proj-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(253,248,244,0.4) 0%,transparent 60%);
+}
+
+.proj-body{padding:20px 22px;flex:1;display:flex;flex-direction:column;}
+.proj-type{
+  font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--brown);margin-bottom:6px;
+}
+.proj-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+.proj-desc{font-size:0.85rem;color:var(--text-m);line-height:1.65;flex:1;margin-bottom:14px;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.proj-link{
+  font-size:0.82rem;font-weight:600;color:var(--brown);
+  display:inline-flex;align-items:center;gap:5px;
+}
+.proj-link:hover{color:var(--text);}
+
+/* ─── EDUCATION ─── */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.edu-card{
+  background:var(--card);
+  border:1.5px solid rgba(196,149,106,0.15);
+  border-radius:18px;padding:24px 26px;
+}
+.edu-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:4px 12px;border-radius:20px;margin-bottom:12px;
+}
+.edu-deg{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.edu-school{font-size:0.9rem;font-weight:600;color:var(--brown);margin-bottom:6px;}
+.edu-meta{font-size:0.82rem;color:var(--text-l);}
+.edu-gpa{
+  display:inline-block;
+  background:var(--yellow-l);border:1px solid var(--yellow-d);
+  color:var(--text-m);font-weight:700;
+  padding:3px 12px;border-radius:20px;
+  font-size:0.82rem;margin-top:8px;
+}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.about-visual{
+  background:linear-gradient(135deg,var(--pink-l),var(--purple-l),var(--blue-l));
+  border-radius:24px;padding:40px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.about-quote{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:1.15rem;color:var(--text);
+  line-height:1.7;
+  border-left:3px solid var(--brown-l);
+  padding-left:16px;
+}
+.cert-list{display:flex;flex-direction:column;gap:8px;}
+.cert-item{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.6);
+  border-radius:12px;padding:10px 14px;
+  font-size:0.85rem;color:var(--text-m);
+}
+.cert-icon{font-size:1rem;}
+
+.about-text p{margin-bottom:16px;font-size:0.95rem;color:var(--text-m);line-height:1.8;}
+.lang-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.lang-chip{
+  display:flex;flex-direction:column;align-items:center;
+  background:var(--bluegreen-l);
+  border:1.5px solid var(--bluegreen);
+  border-radius:12px;padding:10px 16px;
+  font-size:0.8rem;
+}
+.lang-chip .lc-name{font-weight:700;color:var(--text);margin-bottom:2px;}
+.lang-chip .lc-level{font-size:0.72rem;color:var(--text-l);}
+
+/* ─── CONTACT ─── */
+.contact-section{
+  background:linear-gradient(135deg,var(--bluegreen-l) 0%,var(--pink-l) 50%,var(--purple-l) 100%);
+  border-radius:32px;margin:0 -12px;padding:60px 48px;
+  text-align:center;
+}
+.contact-links{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:32px;
+}
+.contact-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.9);
+  border-radius:50px;
+  padding:12px 22px;
+  font-size:0.85rem;font-weight:600;
+  color:var(--text);text-decoration:none;
+  transition:all 0.2s;
+}
+.contact-chip:hover{background:white;transform:translateY(-2px);box-shadow:0 8px 20px rgba(92,61,46,0.12);}
+
+/* ─── FOOTER ─── */
+footer{
+  text-align:center;padding:32px 48px;
+  font-size:0.8rem;color:var(--text-l);
+  border-top:1px solid rgba(196,149,106,0.12);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.hero-inner{animation:fadeUp 0.7s ease both;}
+.hero-card{animation:fadeUp 0.7s 0.2s ease both;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav{padding:14px 24px;}
+  .nav-links{display:none;}
+  section{padding:60px 24px;}
+  .hero{padding:100px 24px 60px;}
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-card{display:none;}
+  .about-grid,.edu-grid{grid-template-columns:1fr;}
+  .skills-bg{padding:40px 24px;margin:0;}
+  .contact-section{margin:0;padding:40px 24px;border-radius:20px;}
+}
+
+/* ─── DIVIDER ─── */
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(196,149,106,0.3),transparent);
+  margin:0 48px;
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">Puri <span>Firdausi</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for Opportunities
+      </div>
+      <h1 class="hero-name">
+        RR. Marietadhiyan<br>
+        Puri <span class="accent">Firdausi</span>
+      </h1>
+      <div class="hero-role">HR Generalist · Talent Acquisition · People Development</div>
+      <p class="hero-desc">
+        Psychology graduate <em>(Cum Laude)</em> bridging the science of people with the strategy of organizations. I build systems that hire smarter, develop deeper, and retain better.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Annual Hires</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">85%</div>
+          <div class="stat-label">Client Goals Met</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3.78</div>
+          <div class="stat-label">GPA / 4.00</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Years HR Exp</div>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+        <a href="mailto:purifirdd23@gmail.com" class="btn btn-outline">Get In Touch →</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hc-photo">
+        <div class="hc-initials-decor"></div>
+        <div class="hc-photo-inner">PF</div>
+      </div>
+      <div class="hc-chips">
+        <span class="chip chip-green">Talent Acquisition</span>
+        <span class="chip chip-pink">People Development</span>
+        <span class="chip chip-yellow">HR Admin</span>
+        <span class="chip chip-blue">Coaching</span>
+        <span class="chip chip-purple">Psychology</span>
+      </div>
+      <div class="hc-info">
+        <div>📍 <strong>Salatiga, Central Java, Indonesia</strong></div>
+        <div>🎓 UIN Salatiga · Psychology · Cum Laude</div>
+        <div>🌐 English C1 · EF SET 65/100</div>
+        <div>💼 Open to HR, L&D, People Ops roles</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ─── ABOUT ─── -->
+<section id="about" style="padding-top:80px">
+  <div class="section-eyebrow">About Me</div>
+  <div class="section-title">The Story Behind the Resume</div>
+  <div class="section-sub">Psychology is not just my degree — it is my lens. I use it to understand people, design better processes, and create workplaces where both individuals and organizations genuinely thrive.</div>
+
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-quote">
+        "Talent is the most renewable resource in any organization — you just need the right system to cultivate it."
+      </div>
+      <div class="cert-list">
+        <div class="cert-item"><span class="cert-icon">🏅</span> HR Lite Academy · 2025–2026</div>
+        <div class="cert-item"><span class="cert-icon">📋</span> EF SET C1 Advanced · 65/100 · 2025</div>
+        <div class="cert-item"><span class="cert-icon">🧠</span> Peer Counselor Training · Paradigma · 2023</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p>I am a versatile Psychology graduate with hands-on experience spanning Talent Acquisition, HR Administration, People Development, and organizational coaching. My work lives at the intersection of human potential and operational excellence.</p>
+      <p>From supporting 20+ hires annually in a fast-paced manufacturing environment to delivering structured coaching to 10–15 individual clients per month, I bring both breadth and depth to every people challenge.</p>
+      <p>I am comfortable with ambiguity, energized by complex problems, and committed to outcomes that are measurable and meaningful.</p>
+      <div class="lang-chips">
+        <div class="lang-chip"><span class="lc-name">🇮🇩 Indonesian</span><span class="lc-level">Native</span></div>
+        <div class="lang-chip"><span class="lc-name">🇬🇧 English</span><span class="lc-level">C1 · TOEFL 493</span></div>
+        <div class="lang-chip"><span class="lc-name">🇯🇵 Japanese</span><span class="lc-level">Passive</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience">
+  <div class="section-eyebrow">Work History</div>
+  <div class="section-title">Professional Experience</div>
+  <div class="section-sub">From garment manufacturing to global customer operations — a thread of people-first thinking runs through every role.</div>
+
+  <div class="exp-timeline">
+
+    <div class="exp-item exp-color-1">
+      <span class="exp-dot"></span>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">HR Admin – Talent Acquisition & Recruitment</div>
+            <div class="exp-company">Prisha Kreasi · Garment & Sewing Manufacturing</div>
+          </div>
+          <span class="exp-date">Jun 2022 – Feb 2026</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Supported end-to-end recruitment cycle, contributing to <strong>20+ successful hires annually</strong></li>
+          <li>Improved candidate database accuracy and recruitment tracking efficiency by <strong>25%</strong></li>
+          <li>Ensured <strong>100% onboarding documentation completeness</strong> for all new hires</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item exp-color-2">
+      <span class="exp-dot"></span>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">People Development Facilitator</div>
+            <div class="exp-company">Taraxacum.me · Independent Initiative (Freelance)</div>
+          </div>
+          <span class="exp-date">Jan 2021 – Present</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Managed 10–15 active clients/month with <strong>85%+ goal completion rate</strong></li>
+          <li>Designed IDPs and progress tracking systems, increasing progress visibility by <strong>30%</strong></li>
+          <li>Facilitated 1:1 coaching and psychoeducational programs improving career clarity</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item exp-color-3">
+      <span class="exp-dot"></span>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Customer Expert & Content Moderator</div>
+            <div class="exp-company">Teleperformance ID · Global BPO</div>
+          </div>
+          <span class="exp-date">Oct 2024 – Nov 2025</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Handled 80–120+ daily interactions across 3 global campaigns with <strong>98%+ compliance accuracy</strong></li>
+          <li>Achieved <strong>90%+ First Contact Resolution (FCR)</strong> rate</li>
+          <li>Shortlisted as <strong>Top Candidate</strong> in Brand Ambassador Selection Program</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item exp-color-4">
+      <span class="exp-dot"></span>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">HR & Recruitment Staff</div>
+            <div class="exp-company">Akira Ltd. · Retail Operations</div>
+          </div>
+          <span class="exp-date">Aug 2021 – Feb 2023</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Reduced time-to-hire by <strong>20%</strong> for 7–10 employee recruitment cycles</li>
+          <li>Maintained HR database; improved tracking accuracy by <strong>25%</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item exp-color-5">
+      <span class="exp-dot"></span>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Social Media Specialist & Content Creator</div>
+            <div class="exp-company">Beautyfaar.co · Beauty Industry</div>
+          </div>
+          <span class="exp-date">Jan 2023 – May 2023</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Developed content strategy; increased engagement rate by <strong>30%</strong></li>
+          <li>Monitored performance analytics, optimizing reach and brand alignment</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="section-eyebrow">Work Samples & Projects</div>
+  <div class="section-title">Showcase Projects</div>
+  <div class="section-sub">Real systems, frameworks, and deliverables that demonstrate how I approach people operations challenges.</div>
+
+  <div class="projects-grid">
+
+    <a class="proj-card" href="project_recruitment_tracker.html" target="_blank">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#A8D5C2,#B8D4E8);">
+        <span style="position:relative;z-index:1">📊</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-type">Talent Acquisition</div>
+        <div class="proj-title">Recruitment Pipeline Tracker</div>
+        <div class="proj-desc">An interactive dashboard to manage the full hiring funnel — job requisitions, candidate stages, time-to-hire metrics, and team collaboration notes in one visual tool.</div>
+        <div class="proj-tags">
+          <span class="chip chip-green">ATS Design</span>
+          <span class="chip chip-blue">Data Tracking</span>
+          <span class="chip chip-yellow">KPI Dashboard</span>
+        </div>
+        <span class="proj-link">Open Project →</span>
+      </div>
+    </a>
+
+    <a class="proj-card" href="project_idp_builder.html" target="_blank">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#F5C6D0,#D4C2E8);">
+        <span style="position:relative;z-index:1">🌱</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-type">People Development</div>
+        <div class="proj-title">Individual Development Plan (IDP) Builder</div>
+        <div class="proj-desc">A structured IDP template and progress tracker used with 10–15 coaching clients per month. Captures goals, milestones, behavioral anchors, and reflection prompts.</div>
+        <div class="proj-tags">
+          <span class="chip chip-pink">Coaching</span>
+          <span class="chip chip-purple">L&D</span>
+          <span class="chip chip-green">Progress Tracking</span>
+        </div>
+        <span class="proj-link">Open Project →</span>
+      </div>
+    </a>
+
+    <a class="proj-card" href="project_onboarding_kit.html" target="_blank">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#F5E4A8,#F5C6D0);">
+        <span style="position:relative;z-index:1">🎉</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-type">HR Operations</div>
+        <div class="proj-title">30-60-90 Day Onboarding Kit</div>
+        <div class="proj-desc">A comprehensive onboarding framework including welcome checklist, manager touchpoint schedule, cultural integration activities, and 90-day success criteria.</div>
+        <div class="proj-tags">
+          <span class="chip chip-yellow">Onboarding</span>
+          <span class="chip chip-blue">Employee Experience</span>
+          <span class="chip chip-green">HR Ops</span>
+        </div>
+        <span class="proj-link">Open Project →</span>
+      </div>
+    </a>
+
+    <a class="proj-card" href="project_hr_analytics.html" target="_blank">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#B8D4E8,#D4C2E8);">
+        <span style="position:relative;z-index:1">📈</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-type">People Analytics</div>
+        <div class="proj-title">HR Metrics & Analytics Report</div>
+        <div class="proj-desc">A sample HR analytics snapshot covering headcount trends, time-to-hire benchmarks, turnover analysis, and DEI pipeline data — built to support data-driven HR decisions.</div>
+        <div class="proj-tags">
+          <span class="chip chip-blue">Analytics</span>
+          <span class="chip chip-purple">Reporting</span>
+          <span class="chip chip-yellow">KPIs</span>
+        </div>
+        <span class="proj-link">Open Project →</span>
+      </div>
+    </a>
+
+    <a class="proj-card" href="project_psychoedu_module.html" target="_blank">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#D4C2E8,#A8D5C2);">
+        <span style="position:relative;z-index:1">🧠</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-type">Wellbeing & L&D</div>
+        <div class="proj-title">Psychoeducation Module: Workplace Wellbeing</div>
+        <div class="proj-desc">An interactive psychoeducational resource on burnout, emotional regulation, and building psychological safety at work — developed from counseling practice and academic training.</div>
+        <div class="proj-tags">
+          <span class="chip chip-purple">Mental Health</span>
+          <span class="chip chip-green">Training</span>
+          <span class="chip chip-pink">EAP</span>
+        </div>
+        <span class="proj-link">Open Project →</span>
+      </div>
+    </a>
+
+    <a class="proj-card" href="project_interview_scorecard.html" target="_blank">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#F5C6D0,#F5E4A8);">
+        <span style="position:relative;z-index:1">📝</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-type">Talent Acquisition</div>
+        <div class="proj-title">Structured Interview Scorecard</div>
+        <div class="proj-desc">A competency-based interview evaluation scorecard with behavioral anchor scales, bias-reduction notes, and debrief guide for hiring panels — designed for consistency and fairness.</div>
+        <div class="proj-tags">
+          <span class="chip chip-pink">Interviewing</span>
+          <span class="chip chip-yellow">Assessment</span>
+          <span class="chip chip-blue">DEIB</span>
+        </div>
+        <span class="proj-link">Open Project →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="section-eyebrow">Capabilities</div>
+  <div class="section-title">Skills & Tools</div>
+  <div class="section-sub">A toolkit built across psychology, operations, and people systems — always expanding.</div>
+
+  <div class="skills-bg">
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="sk-icon" style="background:var(--bluegreen-l);">🎯</div>
+        <div class="sk-title">Talent Acquisition</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Full-Cycle Recruiting</span>
+          <span class="sk-tag">Sourcing</span>
+          <span class="sk-tag">Screening</span>
+          <span class="sk-tag">Interview Coordination</span>
+          <span class="sk-tag">Workforce Planning</span>
+          <span class="sk-tag">Employer Branding</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="sk-icon" style="background:var(--pink-l);">🌱</div>
+        <div class="sk-title">People Development</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Coaching</span>
+          <span class="sk-tag">IDP Design</span>
+          <span class="sk-tag">Training Facilitation</span>
+          <span class="sk-tag">Psychoeducation</span>
+          <span class="sk-tag">Behavioral Assessment</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="sk-icon" style="background:var(--yellow-l);">🗂️</div>
+        <div class="sk-title">HR Operations</div>
+        <div class="sk-tags">
+          <span class="sk-tag">HR Documentation</span>
+          <span class="sk-tag">HRIS</span>
+          <span class="sk-tag">Onboarding</span>
+          <span class="sk-tag">Employee Relations</span>
+          <span class="sk-tag">KPI Reporting</span>
+          <span class="sk-tag">Data Accuracy</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="sk-icon" style="background:var(--blue-l);">⚙️</div>
+        <div class="sk-title">Tools & Platforms</div>
+        <div class="sk-tags">
+          <span class="sk-tag">MS Office</span>
+          <span class="sk-tag">Google Workspace</span>
+          <span class="sk-tag">Slack · Lark</span>
+          <span class="sk-tag">Notion · Trello</span>
+          <span class="sk-tag">Canva · Procreate</span>
+          <span class="sk-tag">Greenhouse (ATS)</span>
+          <span class="sk-tag">Talenta HRIS</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="sk-icon" style="background:var(--purple-l);">🧠</div>
+        <div class="sk-title">Psychology & Assessment</div>
+        <div class="sk-tags">
+          <span class="sk-tag">I/O Psychology</span>
+          <span class="sk-tag">Psychological Assessment</span>
+          <span class="sk-tag">Behavioral Observation</span>
+          <span class="sk-tag">Clinical Insight</span>
+          <span class="sk-tag">Counseling Skills</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="sk-icon" style="background:var(--bluegreen-l);">📊</div>
+        <div class="sk-title">Analytics & Reporting</div>
+        <div class="sk-tags">
+          <span class="sk-tag">People Analytics</span>
+          <span class="sk-tag">HR Metrics</span>
+          <span class="sk-tag">Performance Tracking</span>
+          <span class="sk-tag">Data-Driven Decisions</span>
+          <span class="sk-tag">CSAT/FCR Analysis</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── EDUCATION ─── -->
+<section id="education">
+  <div class="section-eyebrow">Academic Background</div>
+  <div class="section-title">Education</div>
+  <div class="section-sub">Built on a rigorous psychology foundation, applied to the real world of organizations and people.</div>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <span class="edu-badge" style="background:var(--bluegreen-l);border:1px solid var(--bluegreen);color:#3D8A72;">🎓 Bachelor's Degree</span>
+      <div class="edu-deg">Bachelor of Psychology</div>
+      <div class="edu-school">Universitas Islam Negeri (UIN) Salatiga</div>
+      <div class="edu-meta">Feb 2019 – Oct 2023 · Salatiga, Indonesia</div>
+      <span class="edu-gpa">✨ Cum Laude · GPA 3.78 / 4.00</span>
+      <div style="margin-top:14px;font-size:0.83rem;color:var(--text-m);line-height:1.6;">
+        <strong style="color:var(--text);">Thesis:</strong> "The Effect of Creative Art, Gratitude, and Positive Affirmation Diaries on Depression Levels in Increasing Flourishing in Early Adult Suicide and NSSI Survivors"
+      </div>
+      <div style="margin-top:10px;">
+        <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--brown);margin-bottom:6px;">Key Coursework</div>
+        <div class="sk-tags">
+          <span class="sk-tag">I/O Psychology</span>
+          <span class="sk-tag">Psychological Assessment</span>
+          <span class="sk-tag">Counseling Psychology</span>
+          <span class="sk-tag">Clinical Psychology</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="edu-card">
+        <span class="edu-badge" style="background:var(--yellow-l);border:1px solid var(--yellow-d);color:#8A7020;">🏫 Senior High School</span>
+        <div class="edu-deg">Science Department</div>
+        <div class="edu-school">SMA Negeri 2 Salatiga</div>
+        <div class="edu-meta">2016 – 2019</div>
+      </div>
+      <div class="edu-card" style="background:linear-gradient(135deg,var(--pink-l),var(--purple-l));">
+        <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--brown);margin-bottom:12px;">Leadership & Activities</div>
+        <ul class="exp-bullets" style="padding:0;">
+          <li style="font-size:0.82rem;"><strong>Psychology Student Association</strong> · Peer Counselor, Program Dev. Division · 2019–2021</li>
+          <li style="font-size:0.82rem;"><strong>ILMPI Region III</strong> (National Psych. Student Org.) · Research & Academic Staff · 2021–2023</li>
+          <li style="font-size:0.82rem;"><strong>Scout – Bantara & DKR Staff</strong> · District-level coordination · 2017–2019</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact" style="padding-bottom:40px;">
+  <div class="contact-section">
+    <div class="section-eyebrow" style="text-align:center;">Let's Connect</div>
+    <div class="section-title" style="text-align:center;margin-bottom:8px;">Open to Opportunities</div>
+    <p style="font-size:1rem;color:var(--text-m);max-width:480px;margin:0 auto;line-height:1.7;">
+      I'm actively looking for HR, Talent Acquisition, and People Development roles where I can contribute meaningfully. Let's talk!
+    </p>
+    <div class="contact-links">
+      <a class="contact-chip" href="mailto:purifirdd23@gmail.com">✉️ purifirdd23@gmail.com</a>
+      <a class="contact-chip" href="tel:+6288985411256">📞 +62 889-8541-1256</a>
+      <a class="contact-chip" href="https://linkedin.com/in/purifirda" target="_blank">💼 LinkedIn</a>
+      <a class="contact-chip" href="https://purifirdaxuii.blogspot.com" target="_blank">📝 Blog</a>
+      <a class="contact-chip" href="https://bit.ly/Portofolio_PuriFirda" target="_blank">🗂 Full Portfolio</a>
+    </div>
+    <div style="margin-top:28px;">
+      <a href="CV_PuriFirda_HR_ATS.html" class="btn btn-primary" target="_blank" style="display:inline-flex;">⬇ Download CV</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 RR. Marietadhiyan Puri Firdausi · Crafted with care ✨ · Salatiga, Indonesia</p>
+</footer>
+
+</body>
+</html>

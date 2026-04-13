@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Scorecard · Puri Firdausi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF8F4;--card:#fff;
+  --pink:#F5C6D0;--pink-l:#FBE8EC;--pink-d:#C06080;
+  --yellow:#F5E4A8;--yellow-l:#FBF4D9;--yellow-d:#C8A030;
+  --bluegreen:#A8D5C2;--bluegreen-l:#D9EFE8;--bluegreen-d:#5FA890;
+  --brown:#C4956A;--brown-l:#DEB896;--brown-ll:#F0DFD0;
+  --text:#5C3D2E;--text-m:#8B6048;--text-l:#B08B72;
+  --purple:#D4C2E8;--purple-l:#EDE6F8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
+.top-bar{background:linear-gradient(135deg,var(--pink),var(--yellow));padding:20px 40px;display:flex;justify-content:space-between;align-items:center;}
+.top-bar h1{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--text);}
+.back-link{font-size:0.82rem;font-weight:600;color:var(--text-m);text-decoration:none;background:rgba(255,255,255,0.6);padding:6px 14px;border-radius:20px;}
+.container{max-width:900px;margin:0 auto;padding:36px 28px;}
+
+.scorecard-header{
+  background:linear-gradient(135deg,var(--pink-l),var(--yellow-l));
+  border-radius:20px;padding:24px 28px;margin-bottom:24px;
+  display:grid;grid-template-columns:1fr auto;gap:16px;
+}
+.sh-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--text);margin-bottom:8px;}
+.meta-row{display:flex;flex-wrap:wrap;gap:14px;font-size:0.83rem;color:var(--text-m);}
+.meta-item strong{color:var(--text);}
+.total-score{text-align:center;background:rgba(255,255,255,0.7);border-radius:16px;padding:14px 20px;}
+.ts-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--brown);line-height:1;}
+.ts-max{font-size:0.8rem;color:var(--text-l);}
+.ts-label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-l);margin-top:4px;}
+.ts-verdict{font-size:0.78rem;font-weight:700;padding:3px 10px;border-radius:10px;margin-top:6px;display:inline-block;}
+
+.section-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:14px;padding-bottom:6px;border-bottom:2px solid var(--brown-ll);}
+
+.competency{
+  background:var(--card);border-radius:16px;padding:18px 20px;
+  border:1.5px solid rgba(196,149,106,0.12);margin-bottom:14px;
+}
+.comp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap;gap:8px;}
+.comp-name{font-weight:700;color:var(--text);}
+.comp-weight{font-size:0.75rem;font-weight:600;color:var(--text-l);}
+.comp-question{font-size:0.82rem;color:var(--text-m);font-style:italic;margin-bottom:10px;border-left:3px solid var(--brown-l);padding-left:10px;}
+.rating-row{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.rating-btn{
+  padding:6px 12px;border-radius:20px;font-size:0.78rem;font-weight:700;
+  border:1.5px solid rgba(196,149,106,0.2);background:transparent;
+  cursor:pointer;color:var(--text-m);transition:all 0.15s;
+}
+.rating-btn:hover{border-color:var(--brown);color:var(--text);}
+.rating-btn.sel-1{background:#FBE8EC;border-color:var(--pink-d);color:var(--pink-d);}
+.rating-btn.sel-2{background:#FBF4D9;border-color:var(--yellow-d);color:var(--yellow-d);}
+.rating-btn.sel-3{background:var(--yellow-l);border-color:#A08020;color:#A08020;}
+.rating-btn.sel-4{background:var(--bluegreen-l);border-color:var(--bluegreen-d);color:var(--bluegreen-d);}
+.rating-btn.sel-5{background:#C8E8D8;border-color:#3D8A52;color:#3D8A52;}
+.anchor-text{font-size:0.75rem;color:var(--text-l);margin-top:4px;}
+.notes-input{
+  width:100%;border:1px solid rgba(196,149,106,0.2);border-radius:10px;
+  padding:8px 12px;font-size:0.82rem;font-family:'DM Sans',sans-serif;
+  color:var(--text);background:var(--bg);margin-top:8px;resize:vertical;
+  outline:none;
+}
+.notes-input:focus{border-color:var(--brown-l);}
+
+.bias-note{
+  background:var(--purple-l);border-radius:14px;padding:16px;margin:20px 0;
+  font-size:0.83rem;color:var(--text-m);line-height:1.65;
+}
+.bias-note strong{color:var(--purple-d);}
+
+.debrief-guide{background:var(--bluegreen-l);border-radius:14px;padding:18px;margin-top:16px;}
+.dg-title{font-weight:700;color:var(--text);margin-bottom:10px;}
+.dg-item{display:flex;gap:10px;font-size:0.83rem;color:var(--text-m);margin-bottom:7px;}
+.dg-q{font-weight:600;color:var(--text);min-width:80px;}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:30px;
+  font-size:0.88rem;font-weight:600;
+  background:var(--brown);color:#fff;border:none;cursor:pointer;
+  transition:all 0.2s;margin-top:16px;
+}
+.btn:hover{background:var(--text);}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>📝 Structured Interview Scorecard</h1>
+  <a href="Portfolio_PuriFirda.html" class="back-link">← Back to Portfolio</a>
+</div>
+
+<div class="container">
+
+  <div class="scorecard-header">
+    <div>
+      <div class="sh-title">Competency-Based Interview Scorecard</div>
+      <div class="meta-row">
+        <span><strong>Role:</strong> HR Admin – Talent Acquisition</span>
+        <span><strong>Candidate:</strong> Rini Wulandari</span>
+        <span><strong>Interviewer:</strong> Puri Firdausi</span>
+        <span><strong>Date:</strong> April 14, 2025</span>
+        <span><strong>Interview Type:</strong> Behavioral (STAR)</span>
+      </div>
+    </div>
+    <div class="total-score">
+      <div class="ts-num" id="totalScore">0</div>
+      <div class="ts-max">/ 25 points</div>
+      <div class="ts-label">Total Score</div>
+      <div class="ts-verdict" id="scoreVerdict" style="background:var(--yellow-l);color:var(--yellow-d);">Awaiting Ratings</div>
+    </div>
+  </div>
+
+  <div class="bias-note">
+    <strong>⚠️ Bias Reduction Reminder:</strong> Score each competency based only on behavioral evidence from the candidate's responses. Avoid: halo effect, first-impression bias, similarity bias, and recency bias. Focus on specific examples using the STAR framework (Situation → Task → Action → Result).
+  </div>
+
+  <div class="section-title">Core Competencies — Rate 1 to 5</div>
+
+  <div class="competency" data-comp="0">
+    <div class="comp-header">
+      <div class="comp-name">1. Attention to Detail & Accuracy</div>
+      <div class="comp-weight">Weight: High · 20%</div>
+    </div>
+    <div class="comp-question">"Tell me about a time when you caught an important error before it became a problem. What was the situation, and how did you handle it?"</div>
+    <div class="rating-row">
+      <button class="rating-btn" onclick="rate(this,0,1)" title="Well Below Expectations">1 — Poor</button>
+      <button class="rating-btn" onclick="rate(this,0,2)" title="Below Expectations">2 — Fair</button>
+      <button class="rating-btn" onclick="rate(this,0,3)" title="Meets Expectations">3 — Good</button>
+      <button class="rating-btn" onclick="rate(this,0,4)" title="Exceeds Expectations">4 — Strong</button>
+      <button class="rating-btn" onclick="rate(this,0,5)" title="Far Exceeds Expectations">5 — Exceptional</button>
+    </div>
+    <div class="anchor-text">5 = Proactively identified multiple errors; implemented systemic solution · 3 = Caught error with standard checking process · 1 = No clear example; vague response</div>
+    <textarea class="notes-input" rows="2" placeholder="Evidence notes (use STAR format)…"></textarea>
+  </div>
+
+  <div class="competency" data-comp="1">
+    <div class="comp-header">
+      <div class="comp-name">2. Communication & Stakeholder Coordination</div>
+      <div class="comp-weight">Weight: High · 20%</div>
+    </div>
+    <div class="comp-question">"Describe a situation where you needed to coordinate between multiple people with different priorities. How did you manage it?"</div>
+    <div class="rating-row">
+      <button class="rating-btn" onclick="rate(this,1,1)">1 — Poor</button>
+      <button class="rating-btn" onclick="rate(this,1,2)">2 — Fair</button>
+      <button class="rating-btn" onclick="rate(this,1,3)">3 — Good</button>
+      <button class="rating-btn" onclick="rate(this,1,4)">4 — Strong</button>
+      <button class="rating-btn" onclick="rate(this,1,5)">5 — Exceptional</button>
+    </div>
+    <div class="anchor-text">5 = Managed complex multi-party coordination; proactive communication throughout · 3 = Adequate coordination; some delays · 1 = Could not provide clear example</div>
+    <textarea class="notes-input" rows="2" placeholder="Evidence notes…"></textarea>
+  </div>
+
+  <div class="competency" data-comp="2">
+    <div class="comp-header">
+      <div class="comp-name">3. Initiative & Problem Solving</div>
+      <div class="comp-weight">Weight: Medium · 20%</div>
+    </div>
+    <div class="comp-question">"Tell me about a time you identified a problem nobody else was addressing. What did you do?"</div>
+    <div class="rating-row">
+      <button class="rating-btn" onclick="rate(this,2,1)">1 — Poor</button>
+      <button class="rating-btn" onclick="rate(this,2,2)">2 — Fair</button>
+      <button class="rating-btn" onclick="rate(this,2,3)">3 — Good</button>
+      <button class="rating-btn" onclick="rate(this,2,4)">4 — Strong</button>
+      <button class="rating-btn" onclick="rate(this,2,5)">5 — Exceptional</button>
+    </div>
+    <textarea class="notes-input" rows="2" placeholder="Evidence notes…"></textarea>
+  </div>
+
+  <div class="competency" data-comp="3">
+    <div class="comp-header">
+      <div class="comp-name">4. Adaptability & Handling Ambiguity</div>
+      <div class="comp-weight">Weight: Medium · 20%</div>
+    </div>
+    <div class="comp-question">"Describe a time when priorities changed suddenly. How did you adapt, and what was the result?"</div>
+    <div class="rating-row">
+      <button class="rating-btn" onclick="rate(this,3,1)">1 — Poor</button>
+      <button class="rating-btn" onclick="rate(this,3,2)">2 — Fair</button>
+      <button class="rating-btn" onclick="rate(this,3,3)">3 — Good</button>
+      <button class="rating-btn" onclick="rate(this,3,4)">4 — Strong</button>
+      <button class="rating-btn" onclick="rate(this,3,5)">5 — Exceptional</button>
+    </div>
+    <textarea class="notes-input" rows="2" placeholder="Evidence notes…"></textarea>
+  </div>
+
+  <div class="competency" data-comp="4">
+    <div class="comp-header">
+      <div class="comp-name">5. Culture Add & Growth Mindset</div>
+      <div class="comp-weight">Weight: Medium · 20%</div>
+    </div>
+    <div class="comp-question">"What is something significant you have learned in the past year — and how did you apply it at work?"</div>
+    <div class="rating-row">
+      <button class="rating-btn" onclick="rate(this,4,1)">1 — Poor</button>
+      <button class="rating-btn" onclick="rate(this,4,2)">2 — Fair</button>
+      <button class="rating-btn" onclick="rate(this,4,3)">3 — Good</button>
+      <button class="rating-btn" onclick="rate(this,4,4)">4 — Strong</button>
+      <button class="rating-btn" onclick="rate(this,4,5)">5 — Exceptional</button>
+    </div>
+    <textarea class="notes-input" rows="2" placeholder="Evidence notes…"></textarea>
+  </div>
+
+  <div class="debrief-guide">
+    <div class="dg-title">📋 Panel Debrief Guide</div>
+    <div class="dg-item"><span class="dg-q">Advocate:</span> What specific evidence supports moving this candidate forward?</div>
+    <div class="dg-item"><span class="dg-q">Concern:</span> What is the biggest risk or unanswered question?</div>
+    <div class="dg-item"><span class="dg-q">Compare:</span> How does this candidate compare against the defined success profile — not against each other?</div>
+    <div class="dg-item"><span class="dg-q">Decision:</span> Hire / Hold / Pass — with one-sentence rationale for each panelist before group discussion.</div>
+  </div>
+
+  <button class="btn" onclick="calculate()">🧮 Calculate Total Score</button>
+
+</div>
+
+<script>
+const scores=[null,null,null,null,null];
+function rate(btn,comp,val){
+  const parent=document.querySelectorAll('.competency')[comp];
+  parent.querySelectorAll('.rating-btn').forEach(b=>{
+    b.className='rating-btn';
+  });
+  btn.classList.add('sel-'+val);
+  scores[comp]=val;
+}
+function calculate(){
+  const total=scores.reduce((a,b)=>a+(b||0),0);
+  document.getElementById('totalScore').textContent=total;
+  const v=document.getElementById('scoreVerdict');
+  if(total===0){v.style.cssText='background:var(--yellow-l);color:var(--yellow-d);';v.textContent='Rate all competencies';}
+  else if(total>=22){v.style.cssText='background:#C8E8D8;color:#3D8A52;';v.textContent='⭐ Strong Hire';}
+  else if(total>=17){v.style.cssText='background:var(--bluegreen-l);color:var(--bluegreen-d);';v.textContent='✅ Recommend Hire';}
+  else if(total>=12){v.style.cssText='background:var(--yellow-l);color:var(--yellow-d);';v.textContent='⚠️ Borderline — Review';}
+  else{v.style.cssText='background:var(--pink-l);color:var(--pink-d);';v.textContent='❌ Pass';}
+}
+</script>
+</body>
+</html>

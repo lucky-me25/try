@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recruitment Pipeline Tracker · Puri Firdausi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF8F4;--card:#fff;
+  --bluegreen:#A8D5C2;--bluegreen-l:#D9EFE8;--bluegreen-d:#5FA890;
+  --blue:#B8D4E8;--blue-l:#E3EFF8;
+  --yellow:#F5E4A8;--yellow-l:#FBF4D9;
+  --pink:#F5C6D0;--pink-l:#FBE8EC;
+  --brown:#C4956A;--brown-l:#DEB896;--brown-ll:#F0DFD0;
+  --text:#5C3D2E;--text-m:#8B6048;--text-l:#B08B72;
+  --purple:#D4C2E8;--purple-l:#EDE6F8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+.top-bar{
+  background:linear-gradient(135deg,var(--bluegreen),var(--blue));
+  padding:20px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.top-bar h1{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--text);}
+.back-link{font-size:0.82rem;font-weight:600;color:var(--text-m);text-decoration:none;background:rgba(255,255,255,0.6);padding:6px 14px;border-radius:20px;}
+
+.container{max-width:1100px;margin:0 auto;padding:36px 28px;}
+
+.meta-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px;}
+.meta-card{
+  background:var(--card);border-radius:16px;padding:18px 20px;
+  border:1.5px solid rgba(196,149,106,0.12);
+  text-align:center;
+}
+.mc-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--brown);}
+.mc-label{font-size:0.78rem;font-weight:600;letter-spacing:0.5px;color:var(--text-l);text-transform:uppercase;margin-top:2px;}
+
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+.column{background:rgba(196,149,106,0.04);border-radius:16px;padding:14px;}
+.col-header{
+  font-size:0.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:8px 12px;border-radius:10px;margin-bottom:12px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.col-count{
+  background:rgba(255,255,255,0.7);
+  border-radius:10px;padding:2px 8px;
+  font-size:0.72rem;font-weight:700;
+}
+
+.cand-card{
+  background:var(--card);border-radius:12px;padding:12px 14px;
+  margin-bottom:8px;
+  border:1.5px solid rgba(196,149,106,0.12);
+  cursor:default;
+  transition:transform 0.15s,box-shadow 0.15s;
+}
+.cand-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(92,61,46,0.1);}
+.cand-name{font-weight:700;font-size:0.88rem;color:var(--text);margin-bottom:3px;}
+.cand-role{font-size:0.78rem;color:var(--text-m);margin-bottom:6px;}
+.cand-meta{display:flex;gap:6px;flex-wrap:wrap;}
+.tag{font-size:0.68rem;font-weight:600;padding:2px 8px;border-radius:10px;}
+
+.score-bar{margin-top:8px;}
+.score-track{height:4px;background:rgba(196,149,106,0.15);border-radius:4px;overflow:hidden;}
+.score-fill{height:100%;border-radius:4px;transition:width 1s ease;}
+
+.filters{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center;}
+.filter-btn{
+  font-size:0.8rem;font-weight:600;padding:6px 14px;border-radius:20px;
+  border:1.5px solid var(--brown-l);background:transparent;
+  color:var(--text-m);cursor:pointer;transition:all 0.15s;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--brown);color:#fff;border-color:var(--brown);}
+
+.section-label{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text);margin-bottom:16px;}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>📊 Recruitment Pipeline Tracker</h1>
+  <a href="Portfolio_PuriFirda.html" class="back-link">← Back to Portfolio</a>
+</div>
+
+<div class="container">
+
+  <div class="meta-cards">
+    <div class="meta-card"><div class="mc-num">38</div><div class="mc-label">Active Candidates</div></div>
+    <div class="meta-card"><div class="mc-num">12</div><div class="mc-label">Open Requisitions</div></div>
+    <div class="meta-card" style="border-color:var(--bluegreen);"><div class="mc-num" style="color:var(--bluegreen-d);">18d</div><div class="mc-label">Avg Time-to-Hire</div></div>
+    <div class="meta-card" style="border-color:var(--pink);"><div class="mc-num" style="color:#C06080;">74%</div><div class="mc-label">Offer Acceptance</div></div>
+  </div>
+
+  <div class="filters">
+    <span style="font-size:0.82rem;font-weight:600;color:var(--text-l);">Filter by:</span>
+    <button class="filter-btn active" onclick="setFilter(this,'All')">All Roles</button>
+    <button class="filter-btn" onclick="setFilter(this,'Production')">Production</button>
+    <button class="filter-btn" onclick="setFilter(this,'HR')">HR</button>
+    <button class="filter-btn" onclick="setFilter(this,'QC')">Quality Control</button>
+    <button class="filter-btn" onclick="setFilter(this,'Logistics')">Logistics</button>
+  </div>
+
+  <div class="section-label">Hiring Board — Q2 2025</div>
+
+  <div class="board">
+
+    <div class="column">
+      <div class="col-header" style="background:var(--blue-l);color:var(--text-m);">
+        Applied <span class="col-count" style="color:var(--text-m);">11</span>
+      </div>
+      <div class="cand-card">
+        <div class="cand-name">Siti Rahayu</div>
+        <div class="cand-role">Sewing Operator</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--blue-l);color:#3A72A0;">Production</span>
+          <span class="tag" style="background:var(--yellow-l);color:#8A7020;">New</span>
+        </div>
+      </div>
+      <div class="cand-card">
+        <div class="cand-name">Andi Prasetyo</div>
+        <div class="cand-role">Logistics Staff</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--bluegreen-l);color:#3D8A72;">Logistics</span>
+        </div>
+      </div>
+      <div class="cand-card">
+        <div class="cand-name">Dewi Lestari</div>
+        <div class="cand-role">QC Inspector</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--pink-l);color:#A0506A;">QC</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="column">
+      <div class="col-header" style="background:var(--yellow-l);color:#8A7020;">
+        Screening <span class="col-count" style="color:#8A7020;">9</span>
+      </div>
+      <div class="cand-card">
+        <div class="cand-name">Rini Wulandari</div>
+        <div class="cand-role">HR Admin</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--yellow-l);color:#8A7020;">HR</span>
+          <span class="tag" style="background:var(--bluegreen-l);color:#3D8A72;">Referred</span>
+        </div>
+        <div class="score-bar">
+          <div style="font-size:0.7rem;color:var(--text-l);margin-bottom:3px;">Resume fit 82%</div>
+          <div class="score-track"><div class="score-fill" style="width:82%;background:var(--bluegreen-d);"></div></div>
+        </div>
+      </div>
+      <div class="cand-card">
+        <div class="cand-name">Budi Santoso</div>
+        <div class="cand-role">Pattern Maker</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--blue-l);color:#3A72A0;">Production</span>
+        </div>
+        <div class="score-bar">
+          <div style="font-size:0.7rem;color:var(--text-l);margin-bottom:3px;">Resume fit 70%</div>
+          <div class="score-track"><div class="score-fill" style="width:70%;background:var(--yellow-d);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="column">
+      <div class="col-header" style="background:var(--bluegreen-l);color:#3D8A72;">
+        Interview <span class="col-count" style="color:#3D8A72;">8</span>
+      </div>
+      <div class="cand-card">
+        <div class="cand-name">Mira Anggraini</div>
+        <div class="cand-role">L&D Coordinator</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--purple-l);color:#6A50A0;">HR</span>
+          <span class="tag" style="background:var(--bluegreen-l);color:#3D8A72;">2nd Interview</span>
+        </div>
+        <div class="score-bar">
+          <div style="font-size:0.7rem;color:var(--text-l);margin-bottom:3px;">Competency 88%</div>
+          <div class="score-track"><div class="score-fill" style="width:88%;background:var(--bluegreen-d);"></div></div>
+        </div>
+      </div>
+      <div class="cand-card">
+        <div class="cand-name">Fajar Nugroho</div>
+        <div class="cand-role">Warehouse Supervisor</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--bluegreen-l);color:#3D8A72;">Logistics</span>
+          <span class="tag" style="background:var(--yellow-l);color:#8A7020;">1st Interview</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="column">
+      <div class="col-header" style="background:var(--purple-l);color:#6A50A0;">
+        Offer <span class="col-count" style="color:#6A50A0;">5</span>
+      </div>
+      <div class="cand-card">
+        <div class="cand-name">Lila Kusuma</div>
+        <div class="cand-role">Senior Tailor</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--blue-l);color:#3A72A0;">Production</span>
+          <span class="tag" style="background:var(--purple-l);color:#6A50A0;">Pending</span>
+        </div>
+      </div>
+      <div class="cand-card">
+        <div class="cand-name">Teguh Wahyudi</div>
+        <div class="cand-role">QC Team Lead</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--pink-l);color:#A0506A;">QC</span>
+          <span class="tag" style="background:var(--bluegreen-l);color:#3D8A72;">Negotiating</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="column">
+      <div class="col-header" style="background:var(--pink-l);color:#A0506A;">
+        Hired ✓ <span class="col-count" style="color:#A0506A;">5</span>
+      </div>
+      <div class="cand-card" style="border-color:var(--bluegreen);background:var(--bluegreen-l);">
+        <div class="cand-name">Yuni Pratiwi</div>
+        <div class="cand-role">Sewing Supervisor</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--bluegreen-d);color:#fff;">✓ Hired</span>
+        </div>
+      </div>
+      <div class="cand-card" style="border-color:var(--bluegreen);background:var(--bluegreen-l);">
+        <div class="cand-name">Hendra Saputra</div>
+        <div class="cand-role">Stock Officer</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--bluegreen-d);color:#fff;">✓ Hired</span>
+        </div>
+      </div>
+      <div class="cand-card" style="border-color:var(--bluegreen);background:var(--bluegreen-l);">
+        <div class="cand-name">Ayu Fitriani</div>
+        <div class="cand-role">HR Admin</div>
+        <div class="cand-meta">
+          <span class="tag" style="background:var(--bluegreen-d);color:#fff;">✓ Hired</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:32px;background:var(--card);border-radius:16px;padding:24px;border:1.5px solid rgba(196,149,106,0.12);">
+    <div class="section-label" style="margin-bottom:14px;">📌 Notes & Next Steps</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:0.85rem;color:var(--text-m);">
+      <div style="background:var(--yellow-l);border-radius:10px;padding:12px 14px;"><strong style="color:var(--text);">Rini Wulandari</strong> — Schedule technical interview by Apr 18. Hiring manager: Bu Sari.</div>
+      <div style="background:var(--bluegreen-l);border-radius:10px;padding:12px 14px;"><strong style="color:var(--text);">Mira Anggraini</strong> — Strong L&D profile. Push to offer stage. Reference checks done ✓</div>
+      <div style="background:var(--pink-l);border-radius:10px;padding:12px 14px;"><strong style="color:var(--text);">Teguh Wahyudi</strong> — Salary negotiation in progress. Target: Rp 4.5M. Deadline: Apr 20.</div>
+      <div style="background:var(--purple-l);border-radius:10px;padding:12px 14px;"><strong style="color:var(--text);">Open: Pattern Maker (2 seats)</strong> — Post job ad on Jobstreet & LinkedIn by Apr 15.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function setFilter(btn, role){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+document.querySelectorAll('.score-fill').forEach(el=>{
+  const w = el.style.width;
+  el.style.width = '0';
+  setTimeout(()=>{ el.style.width = w; }, 300);
+});
+</script>
+</body>
+</html>
